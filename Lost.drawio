@@ -254,6 +254,16 @@
         <mxCell id="8rkT_b81_bWhgGwMZAD8-2" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=#B09500;fillColor=#e3c800;align=center;verticalAlign=middle;rounded=1;fontColor=#000000;roundedPerimeter=1;" value="Avión juguete 5025" vertex="1">
           <mxGeometry height="44" width="60" x="-289" y="40" as="geometry" />
         </mxCell>
+        <mxCell id="FAdlqhQPBbwnsfblitXj-7" edge="1" parent="1" source="8rkT_b81_bWhgGwMZAD8-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="lKzw3VxsoLhMmtIdlycN-9">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="440" y="770" />
+              <mxPoint x="690.3" y="770" />
+              <mxPoint x="690.3" y="420" />
+              <mxPoint x="220" y="420" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
         <mxCell id="8rkT_b81_bWhgGwMZAD8-3" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=#6F0000;fillColor=#a20025;align=center;verticalAlign=middle;rounded=1;fontColor=#ffffff;roundedPerimeter=1;" value="Ecuaciones canción dibujos - El Azul Infinito" vertex="1">
           <mxGeometry height="44" width="100" x="390" y="706" as="geometry" />
         </mxCell>
