@@ -1,6 +1,6 @@
 <mxfile host="Electron">
   <diagram name="Página-1" id="m1KdPo_ZRKY45KEKslxi">
-    <mxGraphModel dx="1896" dy="899" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="1859" dy="598" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -175,6 +175,9 @@
         <mxCell id="8rkT_b81_bWhgGwMZAD8-7" edge="1" parent="1" source="lKzw3VxsoLhMmtIdlycN-44" style="edgeStyle=none;curved=1;rounded=1;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="8rkT_b81_bWhgGwMZAD8-1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
+        <mxCell id="FAdlqhQPBbwnsfblitXj-6" edge="1" parent="1" source="lKzw3VxsoLhMmtIdlycN-44" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=1;exitDx=0;exitDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="FAdlqhQPBbwnsfblitXj-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
         <mxCell id="lKzw3VxsoLhMmtIdlycN-44" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=#B09500;fillColor=#e3c800;align=center;verticalAlign=middle;rounded=1;fontSize=13;fontColor=#000000;roundedPerimeter=1;" value="Vuelo 815" vertex="1">
           <mxGeometry height="30" width="60" x="-30" y="50" as="geometry" />
         </mxCell>
@@ -253,6 +256,18 @@
         </mxCell>
         <mxCell id="8rkT_b81_bWhgGwMZAD8-3" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=#6F0000;fillColor=#a20025;align=center;verticalAlign=middle;rounded=1;fontColor=#ffffff;roundedPerimeter=1;" value="Ecuaciones canción dibujos - El Azul Infinito" vertex="1">
           <mxGeometry height="44" width="100" x="390" y="706" as="geometry" />
+        </mxCell>
+        <mxCell id="FAdlqhQPBbwnsfblitXj-4" edge="1" parent="1" source="FAdlqhQPBbwnsfblitXj-2" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="FAdlqhQPBbwnsfblitXj-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="FAdlqhQPBbwnsfblitXj-2" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=#006EAF;fillColor=#1ba1e2;align=center;verticalAlign=middle;rounded=1;fontSize=13;fontColor=#ffffff;roundedPerimeter=1;" value="Walter" vertex="1">
+          <mxGeometry height="30" width="60" x="-559" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="FAdlqhQPBbwnsfblitXj-3" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=#6F0000;fillColor=#a20025;align=center;verticalAlign=middle;rounded=1;fontSize=13;fontColor=#ffffff;roundedPerimeter=1;" value="&quot;Es diferente&quot;&lt;div&gt;&quot;cuando el está pasan cosas&quot;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="55" width="100" x="-717" y="337.5" as="geometry" />
+        </mxCell>
+        <mxCell id="FAdlqhQPBbwnsfblitXj-5" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=#B09500;fillColor=#e3c800;align=center;verticalAlign=middle;rounded=1;fontSize=13;fontColor=#000000;roundedPerimeter=1;" value="Impresora C815" vertex="1">
+          <mxGeometry height="30" width="60" x="105" y="170" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
