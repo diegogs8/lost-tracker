@@ -46,7 +46,8 @@ export default function DiagramView({ diagram, notes, onAnnotate }) {
     if (!width || !height) return false
     const w = bounds.maxX - bounds.minX + PAD * 2
     const h = bounds.maxY - bounds.minY + PAD * 2
-    const k = Math.min(width / w, height / h, 1.6)
+    // En pantallas estrechas el diagrama completo quedaría ilegible: se abre con un zoom mínimo y centrado
+    const k = Math.max(Math.min(width / w, height / h, 1.6), width < 700 ? 0.6 : 0)
     setView({
       k,
       x: (width - w * k) / 2 - (bounds.minX - PAD) * k,
@@ -81,19 +82,68 @@ export default function DiagramView({ diagram, notes, onAnnotate }) {
     return () => svg.removeEventListener('wheel', onWheel)
   }, [])
 
+  // Gestos: arrastrar con un dedo/ratón, pellizcar con dos dedos para hacer zoom
+  const pointers = useRef(new Map())
+  const pinch = useRef(null)
+
+  const startPinch = () => {
+    const [a, b] = [...pointers.current.values()]
+    const rect = svgRef.current.getBoundingClientRect()
+    pinch.current = {
+      dist: Math.hypot(a.x - b.x, a.y - b.y) || 1,
+      mx: (a.x + b.x) / 2 - rect.left,
+      my: (a.y + b.y) / 2 - rect.top,
+      view,
+    }
+  }
+
   const onPointerDown = (ev) => {
-    drag.current = { sx: ev.clientX, sy: ev.clientY, vx: view.x, vy: view.y, moved: false }
     ev.currentTarget.setPointerCapture(ev.pointerId)
+    pointers.current.set(ev.pointerId, { x: ev.clientX, y: ev.clientY })
+    if (pointers.current.size === 2) {
+      drag.current = null
+      startPinch()
+    } else if (pointers.current.size === 1) {
+      drag.current = { sx: ev.clientX, sy: ev.clientY, vx: view.x, vy: view.y, moved: false }
+    }
   }
   const onPointerMove = (ev) => {
+    if (!pointers.current.has(ev.pointerId)) return
+    pointers.current.set(ev.pointerId, { x: ev.clientX, y: ev.clientY })
+
+    const p = pinch.current
+    if (p && pointers.current.size >= 2) {
+      const [a, b] = [...pointers.current.values()]
+      const rect = svgRef.current.getBoundingClientRect()
+      const mx = (a.x + b.x) / 2 - rect.left
+      const my = (a.y + b.y) / 2 - rect.top
+      const k = Math.min(4, Math.max(0.15, (p.view.k * Math.hypot(a.x - b.x, a.y - b.y)) / p.dist))
+      // El punto del diagrama que estaba bajo los dedos sigue bajo los dedos
+      const wx = (p.mx - p.view.x) / p.view.k
+      const wy = (p.my - p.view.y) / p.view.k
+      setView({ k, x: mx - wx * k, y: my - wy * k })
+      return
+    }
+
     const d = drag.current
     if (!d) return
     const dx = ev.clientX - d.sx
     const dy = ev.clientY - d.sy
-    if (Math.abs(dx) + Math.abs(dy) > 3) d.moved = true
+    if (Math.abs(dx) + Math.abs(dy) > 6) d.moved = true
     if (d.moved) setView((v) => ({ ...v, x: d.vx + dx, y: d.vy + dy }))
   }
   const onPointerUp = (ev) => {
+    pointers.current.delete(ev.pointerId)
+    if (pinch.current) {
+      // Al levantar un dedo tras pellizcar no se selecciona nada ni se arrastra de golpe
+      if (pointers.current.size < 2) pinch.current = null
+      drag.current = null
+      if (pointers.current.size === 1) {
+        const [rest] = [...pointers.current.values()]
+        drag.current = { sx: rest.x, sy: rest.y, vx: view.x, vy: view.y, moved: true }
+      }
+      return
+    }
     const d = drag.current
     drag.current = null
     if (d && !d.moved) {
@@ -171,6 +221,7 @@ export default function DiagramView({ diagram, notes, onAnnotate }) {
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
           onPointerUp={onPointerUp}
+          onPointerCancel={onPointerUp}
         >
           <defs>
             <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -265,7 +316,10 @@ export default function DiagramView({ diagram, notes, onAnnotate }) {
           </aside>
         )}
       </div>
-      <p className="hint">Arrastra para mover · rueda para hacer zoom · haz clic en un elemento para ver sus conexiones</p>
+      <p className="hint">
+        <span className="hint-desktop">Arrastra para mover · rueda para hacer zoom · haz clic en un elemento para ver sus conexiones</span>
+        <span className="hint-touch">Arrastra para mover · pellizca para hacer zoom · toca un elemento para ver sus conexiones</span>
+      </p>
     </div>
   )
 }
