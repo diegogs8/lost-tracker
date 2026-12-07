@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { routeEdge, pathFromPoints, pointAlong } from './edgeRouting'
 
 const PAD = 60
@@ -55,11 +55,14 @@ export default function DiagramView({ diagram, notes, onAnnotate }) {
     })
   }
 
-  // Centra en cuanto el lienzo tiene tamaño real (al montar puede medir 0)
-  useEffect(() => {
-    if (fit() !== false) return
+  // Al montar, el lienzo puede medir 0 o un tamaño provisional (antes de cargar los estilos).
+  // Se vuelve a centrar cada vez que cambia su tamaño, mientras el usuario no haya movido el diagrama.
+  const userMoved = useRef(false)
+  useLayoutEffect(() => {
+    userMoved.current = false
+    fit()
     const ro = new ResizeObserver(() => {
-      if (fit() !== false) ro.disconnect()
+      if (!userMoved.current) fit()
     })
     ro.observe(svgRef.current)
     return () => ro.disconnect()
@@ -70,6 +73,7 @@ export default function DiagramView({ diagram, notes, onAnnotate }) {
     const svg = svgRef.current
     const onWheel = (ev) => {
       ev.preventDefault()
+      userMoved.current = true
       const rect = svg.getBoundingClientRect()
       const mx = ev.clientX - rect.left
       const my = ev.clientY - rect.top
@@ -121,6 +125,7 @@ export default function DiagramView({ diagram, notes, onAnnotate }) {
       // El punto del diagrama que estaba bajo los dedos sigue bajo los dedos
       const wx = (p.mx - p.view.x) / p.view.k
       const wy = (p.my - p.view.y) / p.view.k
+      userMoved.current = true
       setView({ k, x: mx - wx * k, y: my - wy * k })
       return
     }
@@ -130,7 +135,10 @@ export default function DiagramView({ diagram, notes, onAnnotate }) {
     const dx = ev.clientX - d.sx
     const dy = ev.clientY - d.sy
     if (Math.abs(dx) + Math.abs(dy) > 6) d.moved = true
-    if (d.moved) setView((v) => ({ ...v, x: d.vx + dx, y: d.vy + dy }))
+    if (d.moved) {
+      userMoved.current = true
+      setView((v) => ({ ...v, x: d.vx + dx, y: d.vy + dy }))
+    }
   }
   const onPointerUp = (ev) => {
     pointers.current.delete(ev.pointerId)
@@ -210,7 +218,7 @@ export default function DiagramView({ diagram, notes, onAnnotate }) {
             </button>
           ))}
         </div>
-        <button className="btn ghost" onClick={fit}>Centrar</button>
+        <button className="btn ghost" onClick={() => { userMoved.current = false; fit() }}>Centrar</button>
       </div>
 
       <div className="diagram-body">

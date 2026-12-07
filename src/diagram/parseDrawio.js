@@ -122,6 +122,9 @@ export function parseDrawio(xml) {
     const source = nodeById.get(cell.getAttribute('source'))
     const target = nodeById.get(cell.getAttribute('target'))
     if (!source || !target) continue
+    // draw.io no dibuja una flecha de un elemento a sí mismo con estilo ortogonal y sin puntos de paso
+    // (suele quedar así al reconectar una flecha): se omite para que la web coincida con el editor
+    if (source === target && style.edgeStyle === 'orthogonalEdgeStyle' && !cell.querySelector('Array[as="points"]')) continue
     const g = geomOf(cell)
     const arr = g ? [...g.children].find((n) => n.tagName === 'Array' && n.getAttribute('as') === 'points') : null
     const points = arr
